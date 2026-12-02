@@ -10,9 +10,10 @@ struct data
 void inputJumlah(int *jumlahPakaian, int *jumlahBaju, int *jumlahCelana);
 void inputTipe(int jumlah, struct data pakaian[], int jenis);
 void dashboard(struct data baju[], int jumlahBaju, struct data celana[], int jumlahCelana, int indexHari);
-int menuUtama();
+int daftarMenu();
 void pencatatanHari(int *indexHari);
 void tampilHari(int indexHari);
+void lanjutkanHari(int *indexHari);
 
 int main(){
     int jumlahPakaian, jumlahBaju, jumlahCelana;
@@ -28,8 +29,39 @@ int main(){
     int indexHari;
     pencatatanHari(&indexHari);
 
-    dashboard(baju, jumlahBaju, celana, jumlahCelana, indexHari);
+    int lanjut = 1;
 
+    while(lanjut == 1){
+        int pilihanMenu = 0;
+
+        dashboard(baju, jumlahBaju, celana, jumlahCelana, indexHari);
+        pilihanMenu = daftarMenu();
+
+        switch(pilihanMenu){
+            case 1:
+                lanjutkanHari(&indexHari);
+                break;
+
+            case 2:
+                printf("\nFitur Detail Pencucian belum tersedia.\n");
+                break;
+
+            case 3:
+                printf("\nFitur Daftar Pakaian belum tersedia.\n");
+                break;
+
+            case 4:
+                printf("\nFitur Manajemen Inventaris belum tersedia.\n");
+                break;
+
+            case 5:
+                printf("\nProgram selesai. Terima kasih!\n");
+                lanjut = 0;
+                break;
+        }
+    }
+
+    return 0;
 }
 
 //fungsi input jumlah pakaian serta jumlah jenis baju dan celana
@@ -197,8 +229,34 @@ void dashboard(struct data baju[], int jumlahBaju, struct data celana[], int jum
     printf("\n==================================================\n");
 }
 
-int menuUtama(){
-    printf("=================== Bar Navigasi ===================");
-    printf("\n\n1. Pergantian Hari");
-    printf()
+int daftarMenu(){
+    int pilihan;
+
+    printf("=================== Daftar Menu ===================");
+    printf("\n\n1. Lanjutkan Hari");
+    printf("\n2. Detail Pencucian");
+    printf("\n3. Detail Seluruh Pakaian");
+    printf("\n4. Tambah/Hapus Pakaian");
+    printf("\n5. Keluar Program\n");
+    printf("====================================================");
+
+    do{
+        printf("\nPilih Menu: ");
+        scanf("%d", &pilihan);
+
+        if(pilihan < 1 || pilihan > 5){
+            printf("Pilihan tidak tersedia! Silakan pilih kembali.\n");
+        }
+
+    } while(pilihan < 1 || pilihan > 5);
+
+    return pilihan;
+}
+
+void lanjutkanHari(int *indexHari){
+    (*indexHari)++;
+
+    if(*indexHari == 8){
+        *indexHari = 1;
+    }
 }
