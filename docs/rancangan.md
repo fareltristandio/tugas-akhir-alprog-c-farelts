@@ -10,6 +10,7 @@ Status pakaian terdiri dari `Bersih`, `Kotor`, dan `Dicuci`. Batas pemakaian yan
 
 Flowchart berikut menggambarkan alur utama program. Proses di dalam setiap fitur ditampilkan sebagai satu subproses agar diagram tetap ringkas. Detail validasi ditangani oleh fungsi masing-masing.
 
+```mermaid
 flowchart TD
     A([Mulai]) --> B[/Input jumlah baju dan celana/]
     B --> C[Input nama dan jumlah pemakaian pakaian]
@@ -17,7 +18,6 @@ flowchart TD
     D --> E[/Input hari awal/]
     E --> F[Menampilkan dashboard]
     F --> G[/Menampilkan dan memilih menu utama/]
-
     G --> H{Pilihan menu}
 
     H -->|1. Lanjutkan Hari| I[Memperbarui hari dan mencatat pemakaian]
@@ -32,9 +32,8 @@ flowchart TD
     K --> O
     L --> O
     M --> O
-
     O --> F
-
+```
 ## 3. Rancangan `struct`
 
 Setiap pakaian disimpan menggunakan struktur `data` dengan tiga atribut.
