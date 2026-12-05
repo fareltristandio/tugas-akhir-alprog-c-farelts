@@ -8,8 +8,6 @@ Status pakaian terdiri dari `Bersih`, `Kotor`, dan `Dicuci`. Batas pemakaian yan
 
 ## 2. Flowchart Program Utama
 
-Berikut ini merupakan flowchart mengenai alur kerja progam.
-
 ```mermaid
 flowchart TD
     A([Mulai]) --> B[/Input jumlah baju dan celana/]
