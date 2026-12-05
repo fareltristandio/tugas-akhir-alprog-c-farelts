@@ -8,7 +8,7 @@ Status pakaian terdiri dari `Bersih`, `Kotor`, dan `Dicuci`. Batas pemakaian yan
 
 ## 2. Flowchart Program Utama
 
-Flowchart berikut menggambarkan alur utama program. Proses di dalam setiap fitur ditampilkan sebagai satu subproses agar diagram tetap ringkas. Detail validasi ditangani oleh fungsi masing-masing.
+Berikut ini merupakan flowchart mengenai alur kerja progam.
 
 ```mermaid
 flowchart TD
