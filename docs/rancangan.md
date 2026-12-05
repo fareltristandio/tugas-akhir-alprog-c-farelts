@@ -1,40 +1,61 @@
-# Rancangan Program Sistem Manajemen Pakaian
+# Rancangan dan Progres Program
 
-## 1. Gambaran Singkat
+## 1. Flowchart
 
-Program **Sistem Manajemen Pakaian** dibuat untuk membantu mahasiswa mengelola persediaan dan pemakaian pakaian. Program mencatat data baju dan celana, jumlah pemakaian, serta status pakaian.
-
-Status pakaian terdiri dari `Bersih`, `Kotor`, dan `Dicuci`. Batas pemakaian yang digunakan dalam simulasi program adalah 2 kali untuk baju dan 3 kali untuk celana. Program juga menyediakan fitur pencatatan pemakaian, pengelolaan pencucian, penambahan dan penghapusan data, pencarian, serta pengurutan.
-
-## 2. Flowchart Program Utama
+Flowchart berikut menggambarkan alur program yang direncanakan pada versi akhir. Beberapa fitur pada kode non-final masih belum tersedia dan akan dikembangkan pada tahap berikutnya.
 
 ```mermaid
 flowchart TD
     A([Mulai]) --> B[/Input jumlah baju dan celana/]
-    B --> C[Input nama dan jumlah pemakaian pakaian]
-    C --> D[Menentukan status awal pakaian]
-    D --> E[/Input hari awal/]
-    E --> F[Menampilkan dashboard]
-    F --> G[/Menampilkan dan memilih menu utama/]
-    G --> H{Pilihan menu}
+    B --> C{Jumlah data valid?}
+    C -->|Tidak| B
+    C -->|Ya| D[Input nama dan jumlah pemakaian pakaian]
+    D --> E[Menentukan status awal pakaian]
+    E --> F[/Input hari awal/]
+    F --> G[Menampilkan dashboard]
 
-    H -->|1. Lanjutkan Hari| I[Memperbarui hari dan mencatat pemakaian]
-    H -->|2. Detail Pencucian| J[Mengelola proses pencucian pakaian]
-    H -->|3. Detail Pakaian| K[Menampilkan daftar baju dan celana]
-    H -->|4. Manajemen Lemari| L[Menambah atau menghapus pakaian]
-    H -->|5. Searching dan Sorting| M[Mencari atau mengurutkan data pakaian]
-    H -->|6. Keluar| N([Selesai])
+    G --> H[/Menampilkan dan memilih menu utama/]
+    H --> I{Pilihan menu}
 
-    I --> O[Kembali ke dashboard]
-    J --> O
-    K --> O
-    L --> O
-    M --> O
-    O --> F
+    I -->|1. Lanjutkan Hari| J[Memperbarui hari]
+    J --> K[Mencatat pemakaian pakaian]
+    K --> G
+
+    I -->|2. Detail Pencucian| L[Menampilkan dan mengelola pakaian yang dicuci]
+    L --> M{Pilih tindakan pencucian}
+    M -->|Pindahkan pakaian kotor ke dicuci| N[Mengubah status menjadi Dicuci]
+    M -->|Selesaikan pencucian| O[Mengubah status menjadi Bersih dan pemakaian menjadi 0]
+    N --> G
+    O --> G
+
+    I -->|3. Detail Pakaian| P[Menampilkan daftar baju dan celana]
+    P --> G
+
+    I -->|4. Manajemen Lemari| Q{Pilih tindakan}
+    Q -->|Tambah| R[Menambahkan pakaian]
+    Q -->|Hapus| S[Memilih dan menghapus pakaian]
+    R --> G
+    S --> G
+
+    I -->|5. Searching dan Sorting| T{Pilih kategori dan proses}
+    T -->|Searching| U[Memasukkan nama pakaian]
+    U --> V{Data ditemukan?}
+    V -->|Ya| W[Menampilkan data pakaian]
+    V -->|Tidak| X[Menampilkan pesan data tidak ditemukan]
+    W --> G
+    X --> G
+    T -->|Sorting| Y[Memilih urutan berdasarkan jumlah pemakaian]
+    Y --> Z[Mengurutkan data dengan Bubble Sort]
+    Z --> G
+
+    I -->|6. Keluar| AA([Selesai])
+    I -->|Pilihan tidak valid| AB[Menampilkan pesan kesalahan]
+    AB --> G
 ```
-## 3. Rancangan `struct`
 
-Setiap pakaian disimpan menggunakan struktur `data` dengan tiga atribut.
+## 2. Rancangan `struct`
+
+Struktur data yang digunakan adalah `struct data` untuk menyimpan informasi setiap pakaian.
 
 ```c
 struct data
@@ -45,48 +66,51 @@ struct data
 };
 ```
 
-| Atribut | Tipe data | Keterangan |
-|---|---|---|
-| `tipe` | `char[20]` | Menyimpan nama atau tipe pakaian. |
-| `jumlahPemakaian` | `int` | Menyimpan jumlah pemakaian pakaian. |
-| `status` | `char[20]` | Menyimpan status pakaian: `Bersih`, `Kotor`, atau `Dicuci`. |
+Keterangan setiap atribut:
 
-Struktur tersebut digunakan pada dua array:
+| Atribut | Tipe Data | Fungsi |
+|---|---|---|
+| `tipe` | `char[20]` | Menyimpan nama atau jenis pakaian, misalnya Kemeja Putih atau Celana Jeans. |
+| `jumlahPemakaian` | `int` | Menyimpan jumlah pemakaian pakaian. |
+| `status` | `char[20]` | Menyimpan status pakaian, yaitu Bersih, Kotor, atau Dicuci. |
+
+Data pakaian disimpan menggunakan dua array of struct, yaitu:
 
 ```c
 struct data baju[100];
 struct data celana[100];
 ```
 
-Setiap array dapat menampung maksimal 100 data. Dengan demikian, kapasitas keseluruhan program adalah maksimal 200 data pakaian.
+Array `baju` digunakan untuk menyimpan data baju dan array `celana` digunakan untuk menyimpan data celana. Kapasitas maksimal masing-masing array adalah 100 data, sehingga kapasitas keseluruhan adalah 200 data. Jumlah data yang dimasukkan harus divalidasi agar tidak melebihi kapasitas array.
 
-## 4. Daftar Fungsi dan Tanggung Jawab
+## 3. Daftar Fungsi dan Tanggung Jawabnya
 
-| No. | Fungsi | Tanggung jawab |
+| No. | Nama Fungsi | Tanggung Jawab |
 |---:|---|---|
-| 1 | `main` | Mengatur alur utama program, input awal, dashboard, menu, dan pemanggilan fitur. |
-| 2 | `inputJumlah` | Meminta dan memvalidasi jumlah awal baju dan celana. |
-| 3 | `inputTipe` | Menginput nama dan jumlah pemakaian pakaian serta menentukan status awalnya. |
-| 4 | `pencatatanHari` | Meminta dan memvalidasi hari awal. |
-| 5 | `tampilHari` | Menampilkan nama hari berdasarkan nilai hari. |
-| 6 | `lanjutkanHari` | Memperbarui hari dan mengembalikannya ke Senin setelah Minggu. |
-| 7 | `dashboard` | Menampilkan hari dan ringkasan jumlah pakaian berdasarkan status. |
-| 8 | `daftarMenu` | Menampilkan menu utama dan memvalidasi pilihan pengguna. |
-| 9 | `hitungStatus` | Menghitung jumlah pakaian berdasarkan status tertentu. |
-| 10 | `tampilDaftar` | Menampilkan daftar pakaian beserta jumlah pemakaian dan statusnya. |
-| 11 | `catatKategori` | Mencatat pemakaian pakaian pada satu kategori dan memperbarui statusnya jika mencapai batas. |
-| 12 | `catatPemakaian` | Mengatur pencatatan pemakaian baju dan celana serta pilihan untuk memulai pencucian. |
-| 13 | `detailPencucian` | Mengelola proses mulai mencuci dan menyelesaikan pencucian. |
-| 14 | `tambahPakaian` | Menambahkan satu data pakaian ke kategori yang dipilih. |
-| 15 | `hapusPakaian` | Menghapus data pakaian berdasarkan nomor yang dipilih, sesuai ketentuan program. |
-| 16 | `manajemenLemari` | Menyediakan menu untuk menambah atau menghapus baju dan celana. |
-| 17 | `samaNama` | Membandingkan dua nama tanpa membedakan huruf kapital dan huruf kecil. |
-| 18 | `linearSearch` | Mencari pakaian berdasarkan nama menggunakan metode Linear Search. |
-| 19 | `bubbleSort` | Mengurutkan pakaian berdasarkan jumlah pemakaian menggunakan Bubble Sort. |
-| 20 | `cariUrutkan` | Mengatur pilihan kategori dan menjalankan fitur pencarian atau pengurutan. |
+| 1 | `main()` | Menjalankan alur utama program dan mengatur perpindahan menu. |
+| 2 | `inputJumlah()` | Memasukkan dan memvalidasi jumlah baju dan celana yang akan dikelola. |
+| 3 | `inputTipe()` | Memasukkan nama pakaian dan jumlah pemakaian awal. |
+| 4 | `pencatatanHari()` | Memasukkan hari awal yang digunakan dalam program. |
+| 5 | `tampilHari()` | Menampilkan nama hari berdasarkan nilai hari yang tersimpan. |
+| 6 | `lanjutkanHari()` | Memperbarui hari ke hari berikutnya dalam siklus Senin sampai Minggu. |
+| 7 | `dashboard()` | Menampilkan ringkasan jumlah pakaian berdasarkan kategori dan statusnya. |
+| 8 | `daftarMenu()` | Menampilkan pilihan menu utama dan menerima pilihan pengguna. |
+| 9 | `hitungStatus()` | Menghitung jumlah pakaian berdasarkan status Bersih, Kotor, dan Dicuci. |
+| 10 | `tampilDaftar()` | Menampilkan seluruh data baju dan celana. |
+| 11 | `catatKategori()` | Mencatat pakaian dari kategori yang dipilih untuk digunakan pada hari tersebut. |
+| 12 | `catatPemakaian()` | Memproses pemakaian pakaian dan memperbarui jumlah pemakaiannya serta statusnya. |
+| 13 | `detailPencucian()` | Mengelola pakaian yang berstatus Kotor atau Dicuci. |
+| 14 | `tambahPakaian()` | Menambahkan data pakaian baru ke dalam kategori yang dipilih. |
+| 15 | `hapusPakaian()` | Menghapus data pakaian dari kategori yang dipilih sesuai ketentuan program. |
+| 16 | `manajemenLemari()` | Mengatur pilihan tambah atau hapus pakaian. |
+| 17 | `samaNama()` | Membandingkan nama pakaian tanpa membedakan huruf besar dan huruf kecil. |
+| 18 | `linearSearch()` | Mencari data pakaian berdasarkan nama menggunakan algoritma Linear Search. |
+| 19 | `bubbleSort()` | Mengurutkan data pakaian berdasarkan jumlah pemakaian menggunakan algoritma Bubble Sort. |
+| 20 | `cariUrutkan()` | Mengatur proses pencarian atau pengurutan data pakaian sesuai pilihan pengguna. |
 
-## 5. Kode Non-Final 
+## 4. Kode Non-Final
 Pada awalnya program baru bisa menerima input pakaian dan fitur melanjutkan hari, dan belum ada opsi mencuci pakaian kotor ketika melanjutkan hari. fitur pada menu selain lanjutkan hari dan keluar program masih belum dibuat. Berikut kode non-final nya
+
 ```
 #include <stdio.h>
 
@@ -111,8 +135,8 @@ int main(){
 
     inputJumlah(&jumlahPakaian, &jumlahBaju, &jumlahCelana);
 
-    struct data baju[jumlahBaju];
-    struct data celana[jumlahCelana];
+    struct data baju[100];
+    struct data celana[100];
 
     inputTipe(jumlahBaju, baju, 1);
     inputTipe(jumlahCelana, celana, 2);    
@@ -143,10 +167,15 @@ int main(){
                 break;
 
             case 4:
-                printf("\nFitur Manajemen Inventaris belum tersedia.\n");
+                printf("\nFitur Tambah/Hapus Pakaian belum tersedia.\n");
                 break;
 
             case 5:
+                printf("\nFitur Searching/Sorting belum tersedia\n");
+                lanjut = 0;
+                break;
+
+            case 6:
                 printf("\nProgram selesai. Terima kasih!\n");
                 lanjut = 0;
                 break;
@@ -329,7 +358,8 @@ int daftarMenu(){
     printf("\n2. Detail Pencucian");
     printf("\n3. Detail Seluruh Pakaian");
     printf("\n4. Tambah/Hapus Pakaian");
-    printf("\n5. Keluar Program\n");
+    printf("\n5. Searching dan Sorting\n");
+    printf("\n6. Keluar Program\n");
     printf("====================================================");
 
     do{
@@ -500,6 +530,14 @@ void catatPemakaian(struct data baju[], int jumlahBaju,
 ```
 
 
-## 6. Kendala dan Upaya Perbaikan
-Kendala saya adalah ketika membuat satu input yang menerima beberapa kata dengan spasi (misalnya: Kemeja Putih). Upaya perbaikan yang saya lakukan adalah dengan mencari tau cara membuat satu input yang menerima beberapa kata, ada beberapa opsi yang bisa dilakukan, 2 diantaranya adalah dengan memodifikasi scanf atau menggunakan fgets. Saya memilih menggunakan scanf yang dimodifikasi agar dapat menerima setiap karakter sampai menekan tombol enter, misal scanf(" %99[^\n]", kalimat); dengan cara ini, saya bisa menerima dan menyimpan input string yang mengandung spasi.
+## 5. Kendala dan Upaya Perbaikan
 
+Salah satu kendala yang ditemukan adalah ketika memasukkan nama pakaian yang terdiri dari lebih dari satu kata, seperti Kemeja Putih. Jika menggunakan format input biasa dengan `scanf("%s", ...)`, program hanya akan membaca kata pertama sebelum spasi.
+
+Untuk mengatasi kendala tersebut, terdapat beberapa pilihan yang dapat digunakan, seperti `fgets()` atau mengubah format `scanf()`. Pada program ini digunakan format:
+
+```c
+scanf(" %19[^\n]", pakaian[i].tipe);
+```
+
+Format tersebut memungkinkan program membaca nama pakaian sampai pengguna menekan Enter, termasuk jika nama pakaian memiliki spasi. Angka `19` membatasi jumlah karakter yang dibaca agar tetap tersedia satu karakter untuk `'\0'` sebagai penanda akhir string pada array berukuran 20 karakter. Spasi di awal format digunakan untuk melewati karakter whitespace yang tersisa dari input sebelumnya.
