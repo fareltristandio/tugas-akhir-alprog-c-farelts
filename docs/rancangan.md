@@ -70,7 +70,7 @@ Keterangan setiap atribut:
 
 | Atribut | Tipe Data | Fungsi |
 |---|---|---|
-| `tipe` | `char[20]` | Menyimpan nama atau jenis pakaian, misalnya Kemeja Putih atau Celana Jeans. |
+| `tipe` | `char[50]` | Menyimpan nama atau jenis pakaian, misalnya Kemeja Putih atau Celana Jeans. |
 | `jumlahPemakaian` | `int` | Menyimpan jumlah pemakaian pakaian. |
 | `status` | `char[20]` | Menyimpan status pakaian, yaitu Bersih, Kotor, atau Dicuci. |
 
