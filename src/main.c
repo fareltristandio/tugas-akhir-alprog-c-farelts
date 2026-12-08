@@ -44,7 +44,7 @@ int main(){
 
     pencatatanHari(&hari);
 
-    while(lanjut == 1){
+    while(lanjut == 1 && !feof(stdin)){
 
         dashboard(baju, jumlahBaju, celana, jumlahCelana, hari);
 
@@ -65,9 +65,8 @@ int main(){
 
                 int kembali;
                 printf("\nMasukkan angka apa saja untuk kembali ke dashboard: ");
-                if(scanf("%d", &kembali) != 1){
-                    scanf("%*[^\n]");
-                }
+                scanf("%9d", &kembali);
+                scanf("%*[^\n]");
                 break;
 
             case 4:
@@ -96,16 +95,16 @@ void inputJumlah(int *jumlahBaju, int *jumlahCelana){
 
     do{
         printf("\nJumlah Baju      : ");
-        if(scanf("%d", jumlahBaju) != 1){
-            scanf("%*[^\n]");
+        if(scanf("%9d", jumlahBaju) != 1){
             *jumlahBaju = -1;
         }
+        scanf("%*[^\n]");
 
         printf("Jumlah Celana    : ");
-        if(scanf("%d", jumlahCelana) != 1){
-            scanf("%*[^\n]");
+        if(scanf("%9d", jumlahCelana) != 1){
             *jumlahCelana = -1;
         }
+        scanf("%*[^\n]");
 
         if(*jumlahBaju < 0 || *jumlahCelana < 0 ||
            *jumlahBaju > 100 || *jumlahCelana > 100 ||
@@ -113,9 +112,9 @@ void inputJumlah(int *jumlahBaju, int *jumlahCelana){
             printf("\nJumlah pakaian tidak valid!\n");
         }
 
-    } while(*jumlahBaju < 0 || *jumlahCelana < 0 ||
-            *jumlahBaju > 100 || *jumlahCelana > 100 ||
-            (*jumlahBaju == 0 && *jumlahCelana == 0));
+    } while((*jumlahBaju < 0 || *jumlahCelana < 0 ||
+             *jumlahBaju > 100 || *jumlahCelana > 100 ||
+             (*jumlahBaju == 0 && *jumlahCelana == 0)) && !feof(stdin));
     printf("\n=============================================================\n");
 }
 
@@ -125,26 +124,28 @@ void inputTipe(struct data pakaian[], int jumlah, int jenis){
         if(jenis == 1){
             printf("\n------------------- INPUT DATA %s KE-%d --------------------\n", "BAJU", i+1);
             printf("Tipe Baju        : ");
-            scanf(" %49[^\n]", pakaian[i].tipe);
+            if(scanf(" %49[^\n]", pakaian[i].tipe) != 1) pakaian[i].tipe[0] = '\0';
+            scanf("%*[^\n]");
         }
         else{
             printf("\n------------------ INPUT DATA %s KE-%d -------------------\n", "CELANA", i+1);
             printf("Nama Celana      : ");
-            scanf(" %49[^\n]", pakaian[i].tipe);
+            if(scanf(" %49[^\n]", pakaian[i].tipe) != 1) pakaian[i].tipe[0] = '\0';
+            scanf("%*[^\n]");
         }
 
         do{
             printf("Jumlah pemakaian : ");
-            if(scanf("%d", &pakaian[i].jumlahPemakaian) != 1){
-                scanf("%*[^\n]");
+            if(scanf("%9d", &pakaian[i].jumlahPemakaian) != 1){
                 pakaian[i].jumlahPemakaian = -1;
             }
+            scanf("%*[^\n]");
 
             if(pakaian[i].jumlahPemakaian < 0){
                 printf("Jumlah tidak boleh negatif!\n");
             }
 
-        } while(pakaian[i].jumlahPemakaian < 0);
+        } while(pakaian[i].jumlahPemakaian < 0 && !feof(stdin));
 
         int batas;
 
@@ -173,16 +174,16 @@ void pencatatanHari(int *hari){
 
     do{
         printf("\nPilihan hari: ");
-        if(scanf("%d", hari) != 1){
-            scanf("%*[^\n]");
+        if(scanf("%9d", hari) != 1){
             *hari = 0;
         }
+        scanf("%*[^\n]");
 
         if(*hari < 1 || *hari > 7){
             printf("Hari tidak valid!\n");
         }
 
-    } while(*hari < 1 || *hari > 7);
+    } while((*hari < 1 || *hari > 7) && !feof(stdin));
 }
 
 void tampilHari(int hari){
@@ -268,16 +269,16 @@ int daftarMenu(){
 
     do{
         printf("\nPilihan: ");
-        if(scanf("%d", &pilihan) != 1){
-            scanf("%*[^\n]");
+        if(scanf("%9d", &pilihan) != 1){
             pilihan = 0;
         }
+        scanf("%*[^\n]");
 
         if(pilihan < 1 || pilihan > 6){
             printf("Menu tidak tersedia!\n");
         }
 
-    } while(pilihan < 1 || pilihan > 6);
+    } while((pilihan < 1 || pilihan > 6) && !feof(stdin));
     printf("=============================================================");
 
     return pilihan;
@@ -312,24 +313,24 @@ void catatKategori(struct data pakaian[], int jumlah, int batas, char jenis[]){
     do{
         if(jenis[0] == 'B'){
             printf("\nJumlah %s yang digunakan: ", "baju");
-            if(scanf("%d", &jumlahDigunakan) != 1){
-                scanf("%*[^\n]");
+            if(scanf("%9d", &jumlahDigunakan) != 1){
                 jumlahDigunakan = -1;
             }
+            scanf("%*[^\n]");
         }
         else{
             printf("\nJumlah %s yang digunakan: ", "celana");
-            if(scanf("%d", &jumlahDigunakan) != 1){
-                scanf("%*[^\n]");
+            if(scanf("%9d", &jumlahDigunakan) != 1){
                 jumlahDigunakan = -1;
             }
+            scanf("%*[^\n]");
         }
 
         if(jumlahDigunakan < 0 || jumlahDigunakan > jumlahBersih){
             printf("Jumlah tidak valid!\n");
         }
 
-    } while(jumlahDigunakan < 0 || jumlahDigunakan > jumlahBersih);
+    } while((jumlahDigunakan < 0 || jumlahDigunakan > jumlahBersih) && !feof(stdin));
 
     for(int i = 0; i < jumlahDigunakan; i++){
 
@@ -340,17 +341,17 @@ void catatKategori(struct data pakaian[], int jumlah, int batas, char jenis[]){
 
             if(jenis[0] == 'B'){
                 printf("Pilih nomor %s ke-%d: ", "baju", i + 1);
-                if(scanf("%d", &pilihan) != 1){
-                    scanf("%*[^\n]");
+                if(scanf("%9d", &pilihan) != 1){
                     pilihan = 0;
                 }
+                scanf("%*[^\n]");
             }
             else{
                 printf("Pilih nomor %s ke-%d: ", "celana", i + 1);
-                if(scanf("%d", &pilihan) != 1){
-                    scanf("%*[^\n]");
+                if(scanf("%9d", &pilihan) != 1){
                     pilihan = 0;
                 }
+                scanf("%*[^\n]");
             }
 
             if(pilihan < 1 || pilihan > jumlah){
@@ -366,7 +367,11 @@ void catatKategori(struct data pakaian[], int jumlah, int batas, char jenis[]){
                 valid = 0;
             }
 
-        } while(valid == 0);
+        } while(valid == 0 && !feof(stdin));
+
+        if(valid == 0){
+            return;
+        }
 
         int index = pilihan - 1;
         sudahDipilih[index] = 1;
@@ -407,16 +412,16 @@ void catatPemakaian(struct data baju[], int jumlahBaju, struct data celana[], in
         printf("\n[1] Ya");
         printf("\n[2] Tidak");
         printf("\nPilihan: ");
-        if(scanf("%d", &konfirmasi) != 1){
-            scanf("%*[^\n]");
+        if(scanf("%9d", &konfirmasi) != 1){
             konfirmasi = 0;
         }
+        scanf("%*[^\n]");
 
         if(konfirmasi != 1 && konfirmasi != 2){
             printf("Pilihan tidak valid!\n");
         }
 
-    } while(konfirmasi != 1 && konfirmasi != 2);
+    } while(konfirmasi != 1 && konfirmasi != 2 && !feof(stdin));
 
     if(konfirmasi == 1){
 
@@ -456,10 +461,10 @@ void detailPencucian(struct data baju[], int jumlahBaju, struct data celana[], i
     printf("\n[2] Cuci pakaian kotor");
     printf("\n[3] Kembali");
     printf("\nPilihan: ");
-    if(scanf("%d", &pilihan) != 1){
-        scanf("%*[^\n]");
+    if(scanf("%9d", &pilihan) != 1){
         pilihan = 0;
     }
+    scanf("%*[^\n]");
 
     if(pilihan == 1){
 
@@ -524,7 +529,8 @@ void tambahPakaian(struct data pakaian[], int *jumlah, char jenis[]){
     }
 
     printf("\nNama %s baru: ", jenis);
-    scanf(" %49[^\n]", pakaian[*jumlah].tipe);
+    if(scanf(" %49[^\n]", pakaian[*jumlah].tipe) != 1) pakaian[*jumlah].tipe[0] = '\0';
+    scanf("%*[^\n]");
 
     pakaian[*jumlah].jumlahPemakaian = 0;
     sprintf(pakaian[*jumlah].status, "Bersih");
@@ -546,10 +552,10 @@ void hapusPakaian(struct data pakaian[], int *jumlah, char jenis[]){
     tampilDaftar(pakaian, *jumlah, jenis);
 
     printf("\nNomor %s yang ingin dihapus: ", jenis);
-    if(scanf("%d", &nomor) != 1){
-        scanf("%*[^\n]");
+    if(scanf("%9d", &nomor) != 1){
         nomor = 0;
     }
+    scanf("%*[^\n]");
 
     if(nomor < 1 || nomor > *jumlah){
         printf("\nNomor tidak valid.\n");
@@ -583,10 +589,10 @@ void manajemenLemari(struct data baju[], int *jumlahBaju, struct data celana[], 
     printf("\n[4] Hapus Celana");
     printf("\n[5] Kembali");
     printf("\nPilihan: ");
-    if(scanf("%d", &pilihan) != 1){
-        scanf("%*[^\n]");
+    if(scanf("%9d", &pilihan) != 1){
         pilihan = 0;
     }
+    scanf("%*[^\n]");
 
     switch(pilihan){
 
@@ -667,7 +673,8 @@ void linearSearch(struct data pakaian[], int jumlah, char jenis[]){
 
     printf("\n---------------------- SEARCHING %s -----------------------\n", jenis);
     printf("\nMasukkan nama pakaian yang dicari: ");
-    scanf(" %49[^\n]", namaCari);
+    if(scanf(" %49[^\n]", namaCari) != 1) namaCari[0] = '\0';
+    scanf("%*[^\n]");
 
     for(int i = 0; i < jumlah; i++){
 
@@ -745,10 +752,10 @@ void cariUrutkan(struct data baju[], int jumlahBaju, struct data celana[], int j
     printf("\n[2] Sorting pakaian");
     printf("\n[3] Kembali");
     printf("\nPilihan: ");
-    if(scanf("%d", &pilihan) != 1){
-        scanf("%*[^\n]");
+    if(scanf("%9d", &pilihan) != 1){
         pilihan = 0;
     }
+    scanf("%*[^\n]");
 
     if(pilihan == 3){
         return;
@@ -763,10 +770,10 @@ void cariUrutkan(struct data baju[], int jumlahBaju, struct data celana[], int j
     printf("\n[1] Baju");
     printf("\n[2] Celana");
     printf("\nPilihan: ");
-    if(scanf("%d", &kategori) != 1){
-        scanf("%*[^\n]");
+    if(scanf("%9d", &kategori) != 1){
         kategori = 0;
     }
+    scanf("%*[^\n]");
 
     if(kategori == 1){
         pakaian = baju;
@@ -792,10 +799,10 @@ void cariUrutkan(struct data baju[], int jumlahBaju, struct data celana[], int j
         printf("\n[1] Pemakaian terkecil ke terbesar");
         printf("\n[2] Pemakaian terbesar ke terkecil");
         printf("\nPilihan: ");
-        if(scanf("%d", &urutan) != 1){
-            scanf("%*[^\n]");
+        if(scanf("%9d", &urutan) != 1){
             urutan = 0;
         }
+        scanf("%*[^\n]");
 
         if(urutan == 1 || urutan == 2){
             bubbleSort(pakaian, jumlah, urutan, jenis);
