@@ -52,7 +52,7 @@ else{
   - Memisahkan logika pemilihan per kategori ke fungsi `catatKategori()` dengan array penanda `sudahDipilih[100]` dan validasi status `'B'` (`Bersih`) agar pakaian kotor atau yang sudah dipilih di hari yang sama tidak dapat dipilih kembali.
   - Menambahkan pengecekan `if(jumlah == 0)` pada `bubbleSort()` dan `linearSearch()`, serta membatasi penghapusan agar tidak menghapus pakaian jika jumlahnya hanya tersisa 1 di lemari.
 
-**Cuplikan kode sebelum dan sesudah (validasi penghapusan dan pencegahan pilihan ganda):**
+**Cuplikan kode sebelum dan sesudah (validasi status bersih dan pencegahan pilihan ganda):**
 ```c
 // Sebelum (pada kode non-final): belum ada pengecekan status bersih/kotor
 for(int j = 0; j < i; j++){
@@ -88,7 +88,7 @@ else if(sudahDipilih[pilihan - 1] == 1){
 - **Kendala atau keputusan:** Ditemukan celah saat pengguna memasukkan huruf atau simbol pada `scanf("%d", ...)` yang menyebabkan program mengalami *infinite loop*, nama pakaian yang lebih dari 19 karakter merusak input berikutnya, dan pencarian berhenti pada kecocokan pertama.
 - **Perubahan yang dibuat:**
   - Meningkatkan kapasitas nama pakaian pada `struct data` dari `char tipe[20]` (`" %19[^\n]"`) menjadi `char tipe[50]` (`" %49[^\n]"`).
-  - Menambahkan pengecekan `if(scanf("%d", ...) != 1){ scanf("%*[^\n]"); ... }` pada seluruh input angka untuk membuang karakter non-angka dari buffer tanpa `getchar()`.
+  - Menambahkan pengecekan `if(scanf("%9d", ...) != 1)` diikuti `scanf("%*[^\n]");` di luar blok `if` pada seluruh input angka untuk membuang sisa karakter dan huruf dari buffer tanpa `getchar()` serta mencegah *overflow* angka.
   - Menghapus `break;` pada `linearSearch()` agar seluruh pakaian dengan nama yang sama tetap ditampilkan.
 
 **Cuplikan kode sebelum dan sesudah:**
@@ -102,11 +102,13 @@ scanf("%d", &pilihan);
 ```c
 // Sesudah
 char tipe[50];
-scanf(" %49[^\n]", pakaian[i].tipe);
-if(scanf("%d", &pilihan) != 1){
-    scanf("%*[^\n]");
+if(scanf(" %49[^\n]", pakaian[i].tipe) != 1) pakaian[i].tipe[0] = '\0';
+scanf("%*[^\n]");
+
+if(scanf("%9d", &pilihan) != 1){
     pilihan = 0;
 }
+scanf("%*[^\n]");
 ```
 
 ---
@@ -127,7 +129,7 @@ if(scanf("%d", &pilihan) != 1){
 
 ---
 
-## Entri 8, tanggal 8 Desember 2026 | Tahap 8: Pembuatan Video Presentasi dan Finalisasi Repositori (Rencana Tahap Akhir)
+## Entri 8, tanggal 8 Desember 2026 | Tahap 8: Pembuatan Video Presentasi dan Finalisasi Repositori
 
 - **Pekerjaan yang dilakukan:** Merekam video presentasi demo program maksimal 3 menit, mengunggahnya agar dapat diakses tanpa permintaan izin, serta memasukkan tautan video ke dalam `README.md`.
 - **Kendala atau keputusan:** Masih kurang terbiasa berbicara di depan kamera sehingga proses pengambilan video berpotensi diulang beberapa kali akibat kesalahan penyampaian.
