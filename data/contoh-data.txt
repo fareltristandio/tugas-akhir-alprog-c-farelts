@@ -1,0 +1,22 @@
+Jumlah baju: 3
+Jumlah Celana: 2
+
+Input data baju ke-1
+Tipe baju: Kemeja Putih
+Jumlah Pemakaian: 2
+
+Input data baju ke-2
+Tipe baju: Flanel Hitam
+Jumlah Pemakaian: 0
+
+Input data baju ke-3
+Tipe baju: Kemeja Hitam
+Jumlah Pemakaian: 1
+
+Input data celana ke-1
+Tipe baju: Denim Hitam
+Jumlah Pemakaian: 3
+
+Input data celana ke-2
+Tipe baju: Trouser Hitam
+Jumlah Pemakaian: 1
