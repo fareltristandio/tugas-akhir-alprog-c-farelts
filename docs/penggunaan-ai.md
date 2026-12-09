@@ -23,7 +23,7 @@ Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah bantuan be
 ### Interaksi 3 — Mengatasi Celah Input untuk Mencegah *Infinite Loop*
 - **Pertanyaan / Perintah (*Prompt*):** Bagaimana cara mengatasi *looping forever* ketika pengguna memasukkan input yang tipe datanya berbeda dengan yang seharusnya diinput, misalnya memasukkan huruf atau karakter lain pada bagian yang seharusnya menerima angka?
 - **Ringkasan Keluaran:** AI menyarankan penambahan validasi pada setiap input angka untuk memeriksa nilai balik pembacaan tipe data (`scanf`), sehingga ketika input bukan angka, buffer dibersihkan dan pengguna diminta memasukkan ulang.
-- **Bagian yang Diterima / Diubah / Ditolak:** Saran penambahan validasi pada setiap input angka **diterima**, namun penerapannya **diubah/disesuaikan** kembali agar tetap ringkas tanpa membuat fungsi baru maupun menggunakan `getchar()`, yakni memakai `if(scanf("%d", ...) != 1){ scanf("%*[^\n]"); ... }` sesuai kebutuhan masing-masing bagian input.
+- **Bagian yang Diterima / Diubah / Ditolak:** Saran penambahan validasi pada setiap input angka **diterima**, namun penerapannya **diubah/disesuaikan** kembali agar tetap ringkas tanpa membuat fungsi baru maupun menggunakan `getchar()`, yakni memakai `if(scanf("%9d", ...) != 1){ ... }` yang diikuti `scanf("%*[^\n]");` di luar blok if sesuai kebutuhan masing-masing bagian input.
 - **Cara Memeriksa Hasilnya:** Menguji secara langsung pada bagian input yang telah diperbaiki, misalnya memasukkan huruf pada input jumlah baju, pilihan hari, dan pilihan menu, lalu memastikan program tidak mengalami *infinite loop* dan kembali meminta input angka yang valid.
 
 ---
