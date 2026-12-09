@@ -30,7 +30,7 @@ Program Sistem Manajemen Pakaian yang telah diimplementasikan membantu pengguna 
 - **Penentuan status otomatis:** Program menentukan status pakaian (`Bersih`, `Kotor`, atau `Dicuci`) secara otomatis berdasarkan batas jumlah pemakaian masing-masing kategori.
 - **Pencatatan pemakaian harian:** Program mencatat pakaian bersih yang dipakai setiap kali hari dilanjutkan, lalu memperbarui jumlah pemakaian dan statusnya.
 - **Pengelolaan pencucian:** Pengguna dapat langsung memindahkan pakaian kotor ke daftar pencucian setelah mencatat pemakaian harian, maupun menyelesaikan pencucian melalui menu khusus hingga status pakaian kembali `Bersih` dengan jumlah pemakaian direset menjadi `0`.
-- **Manajemen inventaris lemari:** Pengguna dapat menambah pakaian baru atau menghapus data pakaian yang sudah ada (selama tidak sedang berstatus `Dicuci`).
+- **Manajemen inventaris lemari:** Pengguna dapat menambah pakaian baru atau menghapus data pakaian yang sudah ada (selama tidak sedang berstatus `Dicuci` dan bukan merupakan satu-satunya pakaian tersisa).
 - **Pencarian pakaian berdasarkan nama:** Pengguna dapat mencari data pakaian tertentu pada kategori baju atau celana berdasarkan nama/tipe pakaian.
 - **Pengurutan pakaian berdasarkan jumlah pemakaian:** Pengguna dapat mengurutkan daftar baju atau celana berdasarkan jumlah pemakaian secara menaik (terkecil ke terbesar) maupun menurun (terbesar ke terkecil).
 
@@ -74,7 +74,7 @@ Program merepresentasikan setiap item pakaian menggunakan `struct data` agar atr
 ```c
 struct data
 {
-    char tipe[20];
+    char tipe[50];
     int jumlahPemakaian;
     char status[20];
 };
@@ -82,7 +82,7 @@ struct data
 
 Fungsi masing-masing atribut pada `struct data` adalah sebagai berikut:
 
-- `tipe`: Menyimpan nama atau jenis pakaian (maksimal 19 karakter + null terminator), misalnya `"Kemeja Putih"` atau `"Jeans Hitam"`.
+- `tipe`: Menyimpan nama atau jenis pakaian (maksimal 49 karakter + null terminator), misalnya `"Kemeja Putih"` atau `"Jeans Hitam"`.
 - `jumlahPemakaian`: Menyimpan jumlah berapa kali pakaian telah dipakai sejak terakhir kali dicuci.
 - `status`: Menyimpan kondisi pakaian saat ini, yaitu `"Bersih"`, `"Kotor"`, atau `"Dicuci"`.
 
@@ -147,4 +147,4 @@ Setelah implementasi selesai dilakukan, terdapat beberapa keterbatasan pada prog
 - **Siklus hari simulasi:** Program menggunakan siklus hari mingguan (Senin–Minggu) tanpa tanggal kalender yang sebenarnya.
 - **Penyimpanan sementara:** Data inventaris dan riwayat pemakaian tidak disimpan secara permanen ke dalam file atau basis data, sehingga seluruh data akan hilang saat program berakhir.
 - **Tidak ada pencatatan waktu pencucian:** Program tidak mencatat tanggal atau waktu kapan pakaian kotor diserahkan maupun selesai dicuci (misalnya saat dititipkan ke *laundry*).
-- **Pencarian dan pengurutan per kategori:** Proses *searching* dan *sorting* hanya dapat dijalankan pada satu kategori pakaian yang dipilih (baju saja atau celana saja), bukan menggabungkan seluruh pakaian secara bersamaan. Selain itu, pencarian menghentikan proses pada kecocokan nama pertama yang persis sama (*exact match*).
+- **Pencarian dan pengurutan per kategori:** Proses *searching* dan *sorting* hanya dapat dijalankan pada satu kategori pakaian yang dipilih (baju saja atau celana saja), bukan menggabungkan seluruh pakaian secara bersamaan.
