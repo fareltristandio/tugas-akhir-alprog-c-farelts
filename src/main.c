@@ -129,7 +129,7 @@ void inputTipe(struct data pakaian[], int jumlah, int jenis){
         }
         else{
             printf("\n------------------ INPUT DATA %s KE-%d -------------------\n", "CELANA", i+1);
-            printf("Nama Celana      : ");
+            printf("Tipe Celana      : ");
             if(scanf(" %49[^\n]", pakaian[i].tipe) != 1) pakaian[i].tipe[0] = '\0';
             scanf("%*[^\n]");
         }
