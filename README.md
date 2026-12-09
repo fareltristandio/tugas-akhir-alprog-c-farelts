@@ -118,12 +118,12 @@ Pilihan:
 
 ## Tautan Dokumentasi Repositori
 
-- [Usulan Masalah](https://www.google.com/search?q=docs%2Fusulan-masalah.md)
-- [Rancangan Program](https://www.google.com/search?q=docs%2Francangan.md)
-- [Laporan Akhir](https://www.google.com/search?q=docs%2Flaporan.md)
-- [Pengujian Program](https://www.google.com/search?q=docs%2Fpengujian.md)
-- [Catatan Proses](https://www.google.com/search?q=docs%2Fcatatan-proses.md)
-- [Pernyataan Penggunaan AI](https://www.google.com/search?q=docs%2Fpenggunaan-ai.md)
+- [Usulan Masalah]([https://www.google.com/search?q=docs%2Fusulan-masalah.md](https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/usulan-masalah.md))
+- [Rancangan Program]([https://www.google.com/search?q=docs%2Francangan.md](https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/usulan-masalah.md))
+- [Laporan Akhir]([https://www.google.com/search?q=docs%2Flaporan.md](https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/laporan.md))
+- [Pengujian Program]([https://www.google.com/search?q=docs%2Fpengujian.md](https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/pengujian.md))
+- [Catatan Proses]([https://www.google.com/search?q=docs%2Fcatatan-proses.md](https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/catatan-proses.md))
+- [Pernyataan Penggunaan AI]([https://www.google.com/search?q=docs%2Fpenggunaan-ai.md](https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/penggunaan-ai.md))
 
 ---
 
