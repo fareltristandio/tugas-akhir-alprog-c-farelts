@@ -118,18 +118,18 @@ Pilihan:
 
 ## Tautan Dokumentasi Repositori
 
-- [Usulan Masalah] `https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/usulan-masalah.md`
-- [Rancangan Program] `https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/rancangan.md`
-- [Laporan Akhir] `https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/laporan.md`
-- [Pengujian Program] `https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/pengujian.md`
-- [Catatan Proses] `https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/catatan-proses.md`
-- [Pernyataan Penggunaan AI] `https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/penggunaan-ai.md`
+- [Usulan Masalah] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/usulan-masalah.md)
+- [Rancangan Program] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/rancangan.md)
+- [Laporan Akhir] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/laporan.md)
+- [Pengujian Program] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/pengujian.md)
+- [Catatan Proses] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/catatan-proses.md)
+- [Pernyataan Penggunaan AI] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/penggunaan-ai.md)
 
 ---
 
 ## Video Presentasi
 
-- **Tautan Video:** `https://youtu.be/3J1wwWCIzfk?si=LHsGV08WxFFdrzSC`
+- **Tautan Video:** (https://youtu.be/3J1wwWCIzfk?si=LHsGV08WxFFdrzSC)
 
 ---
 
@@ -140,7 +140,7 @@ Pilihan:
 - Program menggunakan siklus hari mingguan (Senin sampai Minggu) tanpa tanggal kalender yang sebenarnya.
 - Data inventaris dan pemakaian belum disimpan secara permanen ke dalam file atau basis data, sehingga seluruh data akan hilang saat program ditutup.
 - Program tidak mencatat tanggal atau waktu kapan pakaian diserahkan maupun selesai dicuci di *laundry*.
-- Proses pencarian dan pengurutan hanya dijalankan pada satu kategori pakaian yang dipilih (baju saja atau celana saja), bukan seluruh pakaian sekaligus, dan pencarian berhenti pada kecocokan nama pertama yang persis sama.
+- Proses pencarian dan pengurutan hanya dijalankan pada satu kategori pakaian yang dipilih (baju saja atau celana saja), bukan seluruh pakaian sekaligus.
 
 ### Sumber Pustaka / Kode
 - Pustaka standar bahasa C: `<stdio.h>`.
