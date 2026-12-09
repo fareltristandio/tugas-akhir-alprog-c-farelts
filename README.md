@@ -118,18 +118,18 @@ Pilihan:
 
 ## Tautan Dokumentasi Repositori
 
-- [Usulan Masalah] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/usulan-masalah.md)
-- [Rancangan Program] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/rancangan.md)
-- [Laporan Akhir] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/laporan.md)
-- [Pengujian Program] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/pengujian.md)
-- [Catatan Proses] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/catatan-proses.md)
-- [Pernyataan Penggunaan AI] (https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/penggunaan-ai.md)
+- Usulan Masalah: https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/usulan-masalah.md
+- Rancangan Program: https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/rancangan.md
+- Laporan Akhir: https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/laporan.md
+- Pengujian Program: https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/pengujian.md
+- Catatan Proses: https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/catatan-proses.md
+- Pernyataan Penggunaan AI: https://github.com/fareltristandio/tugas-akhir-alprog-c-farelts/blob/main/docs/penggunaan-ai.md
 
 ---
 
 ## Video Presentasi
 
-- **Tautan Video:** (https://youtu.be/3J1wwWCIzfk?si=LHsGV08WxFFdrzSC)
+- **Tautan Video:** https://youtu.be/3J1wwWCIzfk?si=LHsGV08WxFFdrzSC
 
 ---
 
