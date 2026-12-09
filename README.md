@@ -55,7 +55,7 @@ gcc main.c -o main.exe
 .\main.exe
 ```
 
-*(Catatan: File hasil kompilasi `main.exe` tidak diunggah ke repositori.)*
+*(Catatan: File hasil kompilasi `main.exe` tidak diunggah ke repositori, jadi proses kompilasi harus dilakukan terlebih dahulu.)*
 
 ### Contoh Penggunaan
 
@@ -78,7 +78,7 @@ Tipe Baju        : Kaos Hitam
 Jumlah pemakaian : 2
 
 ------------------ INPUT DATA CELANA KE-1 -------------------
-Nama Celana      : Celana Jeans
+Tipe Celana      : Celana Jeans
 Jumlah pemakaian : 0
 
 ---------------------- PILIH HARI AWAL ----------------------
@@ -129,7 +129,7 @@ Pilihan:
 
 ## Video Presentasi
 
-- **Tautan Video (maks. 3 menit):** `[Placeholder: Tempelkan tautan video YouTube Unlisted / Google Drive / IG yang dapat diakses tanpa permintaan izin]`
+- **Tautan Video:** `(https://youtu.be/3J1wwWCIzfk?si=LHsGV08WxFFdrzSC)`
 
 ---
 
