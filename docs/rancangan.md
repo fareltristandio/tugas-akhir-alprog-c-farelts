@@ -60,7 +60,7 @@ Struktur data yang digunakan adalah `struct data` untuk menyimpan informasi seti
 ```c
 struct data
 {
-    char tipe[20];
+    char tipe[50];
     int jumlahPemakaian;
     char status[20];
 };
@@ -109,7 +109,7 @@ Array `baju` digunakan untuk menyimpan data baju dan array `celana` digunakan un
 | 20 | `cariUrutkan()` | Mengatur proses pencarian atau pengurutan data pakaian sesuai pilihan pengguna. |
 
 ## 4. Kode Non-Final
-Pada awalnya program baru bisa menerima input pakaian dan fitur melanjutkan hari, dan belum ada opsi mencuci pakaian kotor ketika melanjutkan hari. fitur pada menu selain lanjutkan hari dan keluar program masih belum dibuat. Berikut kode non-final nya
+Pada awalnya program baru bisa menerima input pakaian dan fitur melanjutkan hari, dan belum ada opsi mencuci pakaian kotor ketika melanjutkan hari. fitur pada menu selain lanjutkan hari dan keluar program masih belum dibuat. Berikut kode non-finalnya:
 
 ```
 #include <stdio.h>
