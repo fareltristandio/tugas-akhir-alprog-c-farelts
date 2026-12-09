@@ -129,7 +129,7 @@ Pilihan:
 
 ## Video Presentasi
 
-- **Tautan Video:** `(https://youtu.be/3J1wwWCIzfk?si=LHsGV08WxFFdrzSC)`
+- **Tautan Video:** `https://youtu.be/3J1wwWCIzfk?si=LHsGV08WxFFdrzSC`
 
 ---
 
